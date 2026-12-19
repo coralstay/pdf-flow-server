@@ -76,7 +76,7 @@ flowchart TD
 
 ### 4.1 기계 실측 리포트와 분리한 이유 (`Why · How · Verify · Limit`)
 
-- **왜 분리했는가**: `weekly-report.yml`은 테스트·커버리지·보안 스캔 같은 **결정적 기계 실측(`docs/reports/`)**이며 `SHA-256` 무결성 검사와 연동됩니다. 반면 코파일럿 코드 리뷰는 **비결정적 대규모 언어 모델(Large Language Model) 정성 리뷰**이므로, 별도 워크플로·시차(09:00 vs 09:30)·별도 브랜치(`chore/weekly-copilot-review`)·별도 디렉터리(`docs/reviews/`)로 분리해 토큰 만료나 요청 한도 초과가 실측 리포트를 깨뜨리지 않게 격리했습니다.
+- **왜 분리했는가**: `weekly-report.yml`은 테스트·커버리지·보안 스캔 같은 **결정적 기계 실측(`docs/reports/`)**이며 `SHA-256` 무결성 검사와 연동됩니다. 반면 코파일럿 코드 리뷰는 **비결정적 대규모 언어 모델(Large Language Model) 정성 리뷰**이므로, 일상 코드 리뷰는 저장소 규칙 집합(`coralstay-main-standard`)의 네이티브 Pull Request Copilot 리뷰로 일원화하고 파일 기반 아카이브 리뷰는 `workflow_dispatch` 수동 감사 워크플로·별도 브랜치(`chore/weekly-copilot-review`)·별도 디렉터리(`docs/reviews/`)로 분리해 토큰 만료나 요청 한도 초과가 실측 리포트를 깨뜨리지 않게 격리했습니다.
 - **어떻게 동작하는가**:
   1. `actions/checkout@v7.0.1`(`fetch-depth: 0`)으로 전체 커밋 이력을 내려받습니다.
   2. `COPILOT_GITHUB_TOKEN` 비밀값 존재 여부를 선행 검사합니다(미설정 시 실행 요약에 안내를 남기고 즉시 실패).
@@ -96,9 +96,9 @@ flowchart TD
   - 로컬 단위 테스트(`pytest -m unit tests/unit/test_weekly_copilot_review.py`), 정적 검사(`ruff check`, `actionlint`, `source-header lint`), 로컬 미리보기(`python3 scripts/weekly_copilot_review.py --dry-run`)로 로직을 검증합니다.
   - 원격에서는 `workflow_dispatch` 1회 수동 실행으로 실제 리뷰 파일과 풀 리퀘스트 생성을 확인합니다.
 - **대가와 한계**:
-  - **기준 커밋 전진 조건**: 열린 `chore/weekly-copilot-review` 풀 리퀘스트를 `main`에 병합해야 다음 주 월요일 실행 시 그 파일의 `head_commit`이 새 기준점이 됩니다. 병합하지 않고 두면 다음 주에도 직전 `main` 기준 커밋부터 누적 비교합니다.
-  - **대규모 변경 절단**: 주간 변경분이 `65,000`바이트를 넘으면 초과 패치가 절단되며, 대규모 언어 모델 특성상 오탐 가능성은 검토자가 최종 판정합니다.
-  - **60일 비활성 중지**: 저장소에 60일 이상 커밋이 없으면 GitHub 정책상 정기 스케줄이 자동 비활성화되므로, 필요 시 `Actions` 탭에서 수동 재활성화해야 합니다.
+  - **기준 커밋 전진 조건**: 열린 `chore/weekly-copilot-review` 풀 리퀘스트를 `main`에 병합해야 다음 수동 감사 실행(`workflow_dispatch`) 시 그 파일의 `head_commit`이 새 기준점이 됩니다. 병합하지 않고 두면 다음 실행에도 직전 `main` 기준 커밋부터 누적 비교합니다.
+  - **대규모 변경 절단**: 비교 범위 변경분이 `65,000`바이트를 넘으면 초과 패치가 절단되며, 대규모 언어 모델 특성상 오탐 가능성은 검토자가 최종 판정합니다.
+  - **토큰 만료 관리**: 정기 스케줄은 제거했으므로 60일 비활성 중지 대상은 아니지만, 수동 감사 실행 시점에 `COPILOT_GITHUB_TOKEN` 만료 여부를 확인해야 합니다.
 
 ---
 
@@ -110,7 +110,7 @@ flowchart TD
 1. GitHub 웹 화면 우측 상단 프로필 → `Settings` → 좌측 하단 `Developer settings` → `Personal access tokens` → `Fine-grained tokens` → `Generate new token`으로 이동합니다.
 2. 토큰 이름(예: `coralstay-weekly-copilot-review`)과 만료 기한(예: 90일 또는 180일)을 지정합니다.
 3. 권한(`Account permissions`)에서 **`Copilot Requests`** 권한만 활성화하고 토큰을 발급합니다.
-4. `media-orchestrator` 저장소의 `Settings` → `Secrets and variables` → `Actions` → `New repository secret`에 `COPILOT_GITHUB_TOKEN`으로 등록합니다(`review` 잡에만 주입됨).
+4. `pdf-flow-server` 저장소의 `Settings` → `Secrets and variables` → `Actions` → `New repository secret`에 `COPILOT_GITHUB_TOKEN`으로 등록합니다(`review` 잡에만 주입됨).
 
 ### 5.2 자동 풀 리퀘스트 생성 및 서명 커밋용 개인 `GitHub App` (A안)
 `main` 브랜치는 필수 상태 검사 7종과 커밋 서명 강제(`required_signatures: true`)를 요구하므로, 주간 리포트·운영 리포트·코드 리뷰 워크플로는 **`actions/create-github-app-token@v3.4.0`**과 [`scripts/create_verified_pr_commit.py`](../../scripts/create_verified_pr_commit.py)(`GraphQL createCommitOnBranch`)로 **1시간 유효 일회용 토큰**과 **GitHub 서명 검증(`Verified`) 커밋**을 생성합니다.
@@ -119,7 +119,7 @@ flowchart TD
    - 이름: 예 `coralstay-weekly-pr-bot` (개인 계정 전용 `Only on this account`, Webhook `Active` 체크 해제)
    - Repository permissions: **`Contents: Read and write`**, **`Pull requests: Read and write`** (2개만 부여)
 2. 생성 후 앱 화면에서 **`Client ID`**를 복사하고, 하단 `Private keys`에서 **`Generate a private key`**로 `.pem` 키 파일을 내려받습니다.
-3. 좌측 `Install App`에서 본인 계정의 대상 저장소(`media-orchestrator`, `settlebook`, `coralstay`)에만 선택 설치합니다.
+3. 좌측 `Install App`에서 본인 계정의 대상 저장소(`pdf-flow-server`, `settlebook`, `coralstay`)에만 선택 설치합니다.
 4. 각 저장소의 `Settings` → `Secrets and variables` → `Actions`에 아래 2개 항목을 등록합니다.
    - Variables 탭 → `PR_APP_CLIENT_ID`: 2단계에서 복사한 `Client ID`
    - Secrets 탭 → `PR_APP_PRIVATE_KEY`: 2단계 `.pem` 파일 전문
