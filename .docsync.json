@@ -123,7 +123,7 @@
       "bindings": {
         "verification.summary": {
           "kind": "block",
-          "template": "> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`{overall_status}`** · `pytest {snapshots.pytest_l1_l4.metrics.passed}/{snapshots.pytest_l1_l4.metrics.tests}` · 커버리지 `줄 {snapshots.coverage_l9.metrics.line_percent}% / 분기 {snapshots.coverage_l9.metrics.branch_percent}% / 종합 {snapshots.coverage_l9.metrics.combined_percent}%` · 변이 `{snapshots.mutation_l8.metrics.score_percent}% ({snapshots.mutation_l8.metrics.killed}/{snapshots.mutation_l8.metrics.total_mutants})` · `Vitest {snapshots.vitest_frontend.metrics.passed}/{snapshots.vitest_frontend.metrics.tests}` — [표준 실측 리포트](docs/docsync/VERIFICATION.md) · [구 리포트 아카이브(`.legacy`)](docs/.legacy/README.md)"
+          "template": "> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`{overall_status}`** · `pytest {snapshots.pytest_l1_l4.metrics.passed}/{snapshots.pytest_l1_l4.metrics.tests}` · 커버리지 `줄 {snapshots.coverage_l9.metrics.line_percent}% / 분기 {snapshots.coverage_l9.metrics.branch_percent}% / 종합 {snapshots.coverage_l9.metrics.combined_percent}%` · 변이 `{snapshots.mutation_l8.metrics.score_percent}% ({snapshots.mutation_l8.metrics.killed}/{snapshots.mutation_l8.metrics.total_mutants})` · `Vitest {snapshots.vitest_frontend.metrics.passed}/{snapshots.vitest_frontend.metrics.tests}` — [표준 실측 리포트](docs/docsync/VERIFICATION.md)"
         }
       }
     }
