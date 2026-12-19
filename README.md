@@ -123,9 +123,9 @@ make bench && make down
 | [지속적 통합·배포 및 주간 코드 리뷰 운영 가이드](docs/operations/CICD_AND_CODE_REVIEW_GUIDE.md) | `GitHub Actions` 워크플로, `.gitlab-ci.yml`, `Dependabot`, 주간 리포트 및 `GitHub Copilot` 증분 리뷰([`docs/reviews/`](docs/reviews/README.md)) |
 | [적용 도구 및 명령줄 인터페이스 인벤토리](docs/operations/APPLIED_TOOLS_AND_CLI_INVENTORY.md) | `terraform`·`tflint`·`checkov`·`trivy`·`infracost`·`kubeconform`·`gitleaks`·`ruff`·`actionlint`·`source-header` 인벤토리 |
 | [기술 스택 · 공식 문서 · 오픈소스 원리 추적 허브](docs/tech-stack/README.md) | `47종` 기술의 코드 → 공식 문서 → 오픈소스 고정 퍼머링크 4단 추적 및 [`catalog.json`](docs/tech-stack/catalog.json) 검증 |
-| [표준 기계 실측 검증 리포트 (`docsync v2`)](docs/docsync/VERIFICATION.md) | [`facts.v1.json`](docs/docsync/facts.v1.json) 기반 통일 포맷 실측 리포트 및 [구 리포트 아카이브(`.legacy`)](docs/.legacy/README.md) |
+| [표준 기계 실측 검증 리포트 (`docsync v2`)](docs/docsync/VERIFICATION.md) | [`facts.v1.json`](docs/docsync/facts.v1.json) 기반 통일 포맷 실측 리포트 |
 | [주간 서비스 운영 기계 실측 리포트 (`OPS_REPORT.md`)](docs/ops-reports/OPS_REPORT.md) | 라이브 가용성·`TLS` 인증서·보안 헤더·서울 리전 단가·공급망·원시 JSON 무결성 대조 |
-| [주간 GitHub Copilot 코드 리뷰 (`LATEST.md`)](docs/reviews/LATEST.md) | 매주 월요일 증분 변경분 읽기 전용 코드 리뷰 누적 인덱스 |
+| [수동 감사 GitHub Copilot 코드 리뷰 (`LATEST.md`)](docs/reviews/LATEST.md) | `workflow_dispatch` 수동 감사 실행으로 기록한 읽기 전용 코드 리뷰 누적 인덱스 (일상 리뷰는 저장소 규칙 집합 네이티브 리뷰 사용) |
 | [OWASP 보안 감사 및 공급망 통제 리포트](docs/security/OWASP_SECURITY_AUDIT.md) | OWASP Top 10 · API Security Top 10 · 제로 트러스트 · 악성 PDF 방어 · Trivy/SBOM/SLSA 매트릭스 |
 | [기계 생성 실측 검증 리포트 (12종 도구 원시 출력)](docs/reports/VERIFICATION_REPORT.md) | `pytest`·`coverage.py`·`mut-audit`·`Ruff`·`gitleaks`·`Trivy`·`kubeconform`·`Terraform test`·비용 가드·`actionlint`·`source-header`·`Vitest` 원시 대조 |
 | [참고 도서·공식 문서 목록 (`references/MANIFEST.md`)](references/MANIFEST.md) | 설계에 반영한 도서 44종, 공식 문서 35종, 오픈소스 34종 카탈로그 |
