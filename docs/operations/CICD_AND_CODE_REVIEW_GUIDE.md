@@ -1,6 +1,6 @@
 ---
 title: cicd-and-code-review-guide
-description: pdf-flow-server(구 media-orchestrator) 지속적 통합·배포 파이프라인, 보안·비용 게이트, 매주 월요일 기계 실측 리포트 및 개인 구독 기반 GitHub Copilot 코드 리뷰 동작 방식 운영 가이드
+description: pdf-flow-server 지속적 통합·배포 파이프라인, 보안·비용 게이트, 매주 월요일 기계 실측 리포트 및 수동 감사 GitHub Copilot 코드 리뷰 동작 방식 운영 가이드
 authors: [coralstay]
 license: AGPL-3.0-only
 status: draft
@@ -10,7 +10,7 @@ updated_date: '2026-12-19'
 
 # 지속적 통합·배포 파이프라인 및 주간 코드 리뷰 운영 가이드 (`pdf-flow-server`)
 
-이 문서는 `pdf-flow-server`(구 `media-orchestrator`) 저장소에 구성된 모든 `GitHub Actions` 워크플로, 폐쇄망 대응 `.gitlab-ci.yml`, `Dependabot` 정책, 그리고 매주 월요일 자동 실행되는 기계 실측 리포트와 `GitHub Copilot(깃허브 코파일럿)` 파일 기반 코드 리뷰의 동작 원리와 운영 절차를 정리합니다.
+이 문서는 `pdf-flow-server` 저장소에 구성된 모든 `GitHub Actions` 워크플로, 폐쇄망 대응 `.gitlab-ci.yml`, `Dependabot` 정책, 그리고 매주 월요일 자동 실행되는 기계 실측 리포트와 수동 감사 전용 `GitHub Copilot(깃허브 코파일럿)` 파일 기반 코드 리뷰의 동작 원리와 운영 절차를 정리합니다.
 
 ---
 
@@ -48,7 +48,7 @@ flowchart TD
     MON0900["매주 월요일 09:00 한국 표준시"] --> DEP["dependabot.yml (uv · Docker · Terraform · Actions · npm)"]
     MON0900 --> WREP["weekly-report.yml (12종 도구 실측 -> docs/reports/ 풀 리퀘스트)"]
     MON0915["매주 월요일 09:15 한국 표준시"] --> WOPS["weekly-ops-report.yml (라이브 가용성·TLS·단가·공급망 -> docs/ops-reports/ 풀 리퀘스트)"]
-    MON0930["매주 월요일 09:30 한국 표준시"] --> WREV["weekly-copilot-review.yml (증분 변경분 읽기 전용 리뷰 -> docs/reviews/ 풀 리퀘스트)"]
+    MANUAL_REV["수동 감사 실행 (workflow_dispatch)"] --> WREV["weekly-copilot-review.yml (증분·스냅샷 읽기 전용 리뷰 -> docs/reviews/ 풀 리퀘스트)"]
 ```
 
 ---
@@ -66,7 +66,7 @@ flowchart TD
 | [`.github/workflows/canary-watchdog.yml`](../../.github/workflows/canary-watchdog.yml) | 매 30분 스케줄(`*/30 * * * *`), 수동 실행 | 카나리 비활성 시 3초 만에 종료; 활성 카나리가 있으면 Cloud Monitoring `stable` 대 `canary` 지표 및 읽기 전용 프로브 대조 → 이상 시 즉시 `stable=100` 자동 롤백 | `$GITHUB_STEP_SUMMARY` 워치독 판정 | 변수: `GCP_PROJECT_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_DEPLOY_SERVICE_ACCOUNT` |
 | [`.github/workflows/weekly-report.yml`](../../.github/workflows/weekly-report.yml) | 매주 월요일 09:00 한국 표준시(`0 0 * * 1`), 수동 실행 | `SHA-256` 검증된 `gitleaks`·`trivy`·`kubeconform`·`actionlint` 설치 후 `scripts/generate_verification_reports.py` 실행 및 `--check` 무결성 검증 | `docs/reports/` 갱신 시 `chore/weekly-verification-report` 브랜치 풀 리퀘스트 생성·갱신 | 기본 `GITHUB_TOKEN` |
 | [`.github/workflows/weekly-ops-report.yml`](../../.github/workflows/weekly-ops-report.yml) | 매주 월요일 09:15 한국 표준시(`15 0 * * 1`), 수동 실행 | [`scripts/generate_ops_report.py`](../../scripts/generate_ops_report.py)로 라이브 엔드포인트·`TLS` 만료·보안 헤더·서울 리전 실시간 단가·의존성 공급망·주간 활동을 원시 JSON으로 수집하고 `--check` 무결성 검증 | `docs/ops-reports/OPS_REPORT.md` 및 원시 JSON 갱신 시 `chore/weekly-ops-report` 브랜치 풀 리퀘스트 생성·갱신 | 기본 `GITHUB_TOKEN` (선택: Google Cloud 워크로드 신원 연합 변수) |
-| [`.github/workflows/weekly-copilot-review.yml`](../../.github/workflows/weekly-copilot-review.yml) | 매주 월요일 09:30 한국 표준시(`30 0 * * 1`), 수동 실행 | 2단계 권한 분리 잡: ① `review` 잡(`contents: read`, 버전 고정 `@github/copilot@1.0.125`)으로 증분 변경분 읽기 전용 코드 리뷰·검증·아티팩트 업로드 → ② `open-pr` 잡(`contents: write`, `pull-requests: write`, `COPILOT_GITHUB_TOKEN` 미접근)으로 아티팩트 재검증 후 풀 리퀘스트 생성 | `docs/reviews/weekly/YYYY-MM-DD.md`·`docs/reviews/LATEST.md`를 `chore/weekly-copilot-review` 브랜치 풀 리퀘스트로 생성·갱신 | 필수 비밀값: `COPILOT_GITHUB_TOKEN` (개인 구독 세분화 개인 접근 토큰, `review` 잡에만 주입) |
+| [`.github/workflows/weekly-copilot-review.yml`](../../.github/workflows/weekly-copilot-review.yml) | 수동 실행 전용(`workflow_dispatch`; 일상 리뷰는 저장소 규칙 집합 네이티브 Copilot 리뷰로 일원화) | 2단계 권한 분리 잡: ① `review` 잡(`contents: read`, 버전 고정 `@github/copilot@1.0.125`)으로 증분 변경분 읽기 전용 코드 리뷰·검증·아티팩트 업로드 → ② `open-pr` 잡(`contents: write`, `pull-requests: write`, `COPILOT_GITHUB_TOKEN` 미접근)으로 아티팩트 재검증 후 풀 리퀘스트 생성 | `docs/reviews/weekly/YYYY-MM-DD.md`·`docs/reviews/LATEST.md`를 `chore/weekly-copilot-review` 브랜치 풀 리퀘스트로 생성·갱신 | 필수 비밀값: `COPILOT_GITHUB_TOKEN` (개인 구독 세분화 개인 접근 토큰, `review` 잡에만 주입) |
 | [`.github/dependabot.yml`](../../.github/dependabot.yml) | 매주 월요일 09:00 한국 표준시 | `uv`, `docker`, `terraform(/deploy/gcp)`, `github-actions`, `npm(/frontend)` 5개 생태계 묶음 업데이트 | 생태계별 그룹 풀 리퀘스트 자동 생성 | 없음 |
 | [`.gitlab-ci.yml`](../../.gitlab-ci.yml) | 폐쇄망 `GitLab Runner` 파이프라인 | `lint_and_arch` → `unit_slice_contract`(커버리지 `>=80%`)·`frontend_test_build` → `security_sast`(`Ruff S`) | 온프레미스·폐쇄망 환경 지속적 통합 검증 | 없음 |
 

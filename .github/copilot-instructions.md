@@ -1,6 +1,6 @@
 ---
 title: copilot-instructions
-description: pdf-flow-server(구 media-orchestrator) 저장소의 GitHub Copilot 코드 리뷰 기준과 아키텍처·보안 경계 지침
+description: pdf-flow-server 저장소의 GitHub Copilot 코드 리뷰 기준과 아키텍처·보안 경계 지침
 authors: [coralstay]
 license: AGPL-3.0-only
 status: draft

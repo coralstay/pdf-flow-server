@@ -33,6 +33,8 @@
     "uv.lock",
     "**/*.tfstate*",
     "**/*.tfvars",
+    ".github/instructions/**",
+    ".github/pull_request_template.md",
     "**/*.bak",
     "**/*.bak/**"
   ]
