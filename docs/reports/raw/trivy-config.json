@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.74.0"
   },
-  "ReportID": "01a2772a-3372-7213-9c26-b0c98e0fff0f",
-  "CreatedAt": "2026-12-15T09:46:24.114138+09:00",
-  "ArtifactID": "sha256:6b05032ec258eff144f8e018e2a1c0b8d54112adedb2f54d5d6dc6baef230505",
+  "ReportID": "01a29683-5212-7cfb-b1b2-04dc6c685fbf",
+  "CreatedAt": "2026-12-21T02:51:58.354853432Z",
+  "ArtifactID": "sha256:c649342af74963e94abd789c94b3df4a46106df9ecf82b260ca9cfce32b06f5f",
   "ArtifactName": ".",
   "ArtifactType": "repository",
   "Metadata": {
-    "RepoURL": "git@github.com:coralstay/media-orchestrator.git",
+    "RepoURL": "https://github.com/coralstay/pdf-flow-server",
     "Branch": "main",
-    "Commit": "0638fb927eb9c47543300e64c8e70efb5755f5b5",
-    "CommitMsg": "feat(guard): enforce capability isolation in acceptance_check and add 3-layer source-header guard",
+    "Commit": "4bdb1c49585baa5779e80fbda9100e114b738bb3",
+    "CommitMsg": "chore(governance): apply ADR-0001 path instructions, manual Copilot trigger, and README cleanup (#40)\n\n## 1. 왜 필요한가 (Why · 변경 목적과 배경)\n- `coralstay/.github` `ADR-0001`(T2·T3·T5)에 따라 주간 Copilot 배치를 수동 감사 전용으로\n전환하고 경로별 지침을 도입하며, 직전 Copilot 리뷰(`#39`)가 지적한 `README.md` 잔여 `.legacy`\n링크와 구칭(`media-orchestrator`)을 정리합니다.\n\n## 2. 어떻게 동작하는가 (How · 주요 변경 요약)\n- `.github/workflows/weekly-copilot-review.yml`: `schedule` 제거,\n`workflow_dispatch` 수동 감사 전용화\n-\n`.github/instructions/{backend,infra-and-workflows,docs-and-reports}.instructions.md`:\n경로별 `applyTo` 지침 추가\n- `.source-header.json`: `.github/instructions/**`,\n`.github/pull_request_template.md` 제외 등록\n- `README.md`, `.github/copilot-instructions.md`,\n`docs/operations/CICD_AND_CODE_REVIEW_GUIDE.md`,\n`tests/architecture/test_ci_cd_pipeline_contract.py` 동기화\n\n## 3. 무엇으로 확인하는가 (Verify · 실행한 검증 명령과 결과)\n- [x] `.venv/bin/python -m pytest\ntests/architecture/test_ci_cd_pipeline_contract.py -v` 5/5 passed\n- [x] `source-header lint --strict .` 0건 · `docsync check --strict .`\nPASS · `actionlint` 0건 · `ruff check` 통과\n\n## 4. 어디까지이고 대가·한계는 무엇인가 (Limit \u0026 Trade-off)\n- 수동 감사 실행 시 `COPILOT_GITHUB_TOKEN` 개인 접근 토큰 만료 관리는 계속 필요합니다.",
     "Author": "coralstay \u003c231006716+coralstay@users.noreply.github.com\u003e",
-    "Committer": "coralstay \u003c231006716+coralstay@users.noreply.github.com\u003e"
+    "Committer": "GitHub \u003cnoreply@github.com\u003e"
   },
   "Results": [
     {
