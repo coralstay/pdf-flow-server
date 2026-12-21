@@ -1,5 +1,5 @@
 {
-  "collected_at_utc": "2026-12-17T10:11:17Z",
+  "collected_at_utc": "2026-12-21T05:25:37Z",
   "dependabot_ecosystems": [
     "uv",
     "docker",
@@ -17,5 +17,5 @@
       "moderate": 0
     }
   },
-  "python_locked_packages": 96
+  "python_locked_packages": 97
 }
