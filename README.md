@@ -1,23 +1,23 @@
 ---
 title: pdf-flow-server
-description: 비동기 PDF → 포터블 마크다운 변환 서버 — 순수 문서 처리 코어, FastAPI 게이트웨이, Celery·RabbitMQ·Redis·PostgreSQL 비동기 파이프라인, 포터블 마크다운(.pmd.md), 9계층 테스트 및 온프레미스·GPU·GCP 배포 저장소
+description: 비동기 PDF → 포터블 마크다운 변환 서버 (개발 진행 중) — 순수 문서 처리 코어, FastAPI 게이트웨이, Celery·RabbitMQ·Redis·PostgreSQL 비동기 파이프라인, 포터블 마크다운(.pmd.md), 9계층 테스트 및 온프레미스·GPU·GCP 배포 저장소
 authors: [coralstay]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-08'
-updated_date: '2026-12-19'
+updated_date: '2026-12-22'
 ---
 
 # pdf-flow-server
 
-- **소개**: PDF 문서를 안전하게 검증·추출·구조화해 포터블 마크다운(`.pmd.md`)과 구조화 `JSON`·청크·품질 보고서로 변환하는 비동기 문서 변환·수집 서버입니다.
+- **소개**: PDF 문서를 안전하게 검증·추출·구조화해 포터블 마크다운(`.pmd.md`)과 구조화 `JSON`·청크·품질 보고서로 변환하기 위해 만들고 있는 비동기 문서 변환·수집 서버입니다**(미완성 · 개발 진행 중 — 현재 핵심 변환 코어를 독립 저장소 `pdf-flow-markdown`으로 분리·재구축하며 교체 및 고도화를 진행 중입니다)**.
 - **실측 · 특징**: 웹·큐·데이터베이스 무의존 순수 코어(`document-core`), 악성 PDF·`TarSlip` 차단, 오프라인 재현 번들(`doc-repro`), `pytest 93/93`, 변이 `86.07%`(`105/122`), 종합 커버리지 `85.38%` *(순수 분기 `72.85%`)*, `Vitest 11/11`, 월 `$10` 비용 가드레일.
 - **웹 · API**: [라이브 웹](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/) · [Swagger UI](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [OpenAPI 3.1 계약 (`contracts/openapi/`)](contracts/openapi/) · [카나리·A/B 배포 전략](docs/DEPLOYMENT_STRATEGY.md)
 - **설계 · 운영 문서**: [상세 운영·검증 가이드 (`GUIDE.md`)](docs/GUIDE.md) · [아키텍처](docs/architecture/ARCHITECTURE_DECISIONS.md) · [데이터베이스 설계](docs/architecture/DATABASE_3NF_DESIGN.md) · [API 설계](docs/architecture/API_STANDARDS_AND_STRIDE.md) · [CI/CD·리뷰 가이드](docs/operations/CICD_AND_CODE_REVIEW_GUIDE.md) · [배포 가이드](docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md) · [장애 런북](docs/operations/INCIDENT_RUNBOOK.md) · [보안 감사](docs/security/OWASP_SECURITY_AUDIT.md) · [기술 스택 추적](docs/tech-stack/README.md) · [전체 문서 (`docs/`)](docs/)
 - **주간 실측 · 근거**: [표준 실측 리포트 (`VERIFICATION.md`)](docs/docsync/VERIFICATION.md) · [운영 리포트 (`OPS_REPORT.md`)](docs/ops-reports/OPS_REPORT.md) · [주간 리뷰 (`LATEST.md`)](docs/reviews/LATEST.md) · [참고 자료 (`references/MANIFEST.md`)](references/MANIFEST.md)
 
-> **[인프라 식별자 안내]**
-> 실행 중인 `Google Cloud Platform` 프로젝트(`media-orchestrator-coralstay`), `Cloud Run` 서비스(`media-orchestrator-gateway`), 내부 Python 패키지 식별자는 무중단 운영을 위해 기존 인프라 식별자를 유지하며, 향후 핵심 문서 변환 코어는 독립 규격·엔진 저장소(`pdf-flow-markdown`) 검증 완료 후 버전 고정 의존성으로 교체할 예정입니다.
+> **[진행 상태 및 인프라 식별자 안내]**
+> 본 프로젝트는 현재 **개발 진행 중(미완성)**이며, 라이브 웹(`Cloud Run`)이 동작하는 상태에서 핵심 문서 변환 코어를 독립 규격·엔진 저장소(`pdf-flow-markdown`) 검증 완료 후 버전 고정 의존성으로 교체할 예정입니다. 실행 중인 `Google Cloud Platform` 프로젝트(`media-orchestrator-coralstay`), `Cloud Run` 서비스(`media-orchestrator-gateway`), 내부 Python 패키지 식별자는 무중단 운영을 위해 기존 인프라 식별자를 유지합니다.
 
 [![검증 체계](docs/badges/verification.svg)](docs/docsync/VERIFICATION.md)
 [![커버리지](docs/badges/coverage.svg)](docs/docsync/VERIFICATION.md)

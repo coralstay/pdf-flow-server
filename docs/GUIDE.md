@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-22'
 ---
 
 # pdf-flow-server 운영 · 검증 · 고도화 상세 가이드
@@ -15,7 +15,7 @@ updated_date: '2026-12-19'
 <!-- [확인] ~/githubs/bin/docsync check . --strict(상대 링크·표 검증) 및 ~/githubs/bin/source-header lint --strict docs/GUIDE.md로 문서 정합성을 검증한다. -->
 <!-- [한계] 카나리·A/B 1차 공식 출처 검증 링크와 세부 트래픽 분할 규칙은 docs/DEPLOYMENT_STRATEGY.md에, 온프레미스·GPU·Terraform 설치 절차는 docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md에 위임한다. -->
 
-> 상위 대문: [`README.md`](../README.md) · 카나리·A/B 설계 정본: [`docs/DEPLOYMENT_STRATEGY.md`](DEPLOYMENT_STRATEGY.md)
+> 상위 대문: [`README.md`](../README.md) · 카나리·A/B 설계 정본: [`docs/DEPLOYMENT_STRATEGY.md`](DEPLOYMENT_STRATEGY.md) · **진행 상태: 개발 진행 중(미완성 · `pdf-flow-markdown` 코어 교체·고도화 진행 중)**
 
 ---
 
