@@ -1,16 +1,16 @@
 ---
-title: media-orchestrator 기술 스택 · 공식 문서 · 오픈소스 원리 추적 허브
-description: 'media-orchestrator의 Python 코어·비동기 파이프라인·데이터·스토리지·프론트엔드·인프라·지속적 통합(CI)·지속적 배포(CD)·관측성 전 기술 스택과 공식 문서 세부 절·오픈소스 고정 퍼머링크 추적 지도'
+title: pdf-flow-server 기술 스택 · 공식 문서 · 오픈소스 원리 추적 허브
+description: 'pdf-flow-server의 Python 코어·비동기 파이프라인·데이터·스토리지·프론트엔드·인프라·지속적 통합(CI)·지속적 배포(CD)·관측성 전 기술 스택과 공식 문서 세부 절·오픈소스 고정 퍼머링크 추적 지도'
 authors: [coralstay]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-24'
 ---
 
-# media-orchestrator 기술 스택 · 공식 문서 · 오픈소스 원리 추적 허브
+# pdf-flow-server 기술 스택 · 공식 문서 · 오픈소스 원리 추적 허브
 
-이 디렉터리는 `media-orchestrator` 저장소의 **애플리케이션 · 데이터 · 프론트엔드 · 인프라 · 지속적 통합(CI) · 지속적 배포(CD)** 전 기술 스택을 **우리 코드 → 공식 문서 루트 → 공식 문서 세부 절 → 오픈소스 구현 원리·예시(고정 커밋/태그 퍼머링크)** 4단계로 추적하는 단일 정본 허브입니다.
+이 디렉터리는 `pdf-flow-server` 저장소의 **애플리케이션 · 데이터 · 프론트엔드 · 인프라 · 지속적 통합(CI) · 지속적 배포(CD)** 전 기술 스택을 **우리 코드 → 공식 문서 루트 → 공식 문서 세부 절 → 오픈소스 구현 원리·예시(고정 커밋/태그 퍼머링크)** 4단계로 추적하는 단일 정본 허브입니다.
 
 - **단일 정본 데이터**: [`catalog.json`](catalog.json) (총 **47종 기술** · 공식 문서 세부 절 **70건** · 오픈소스 고정 퍼머링크 **82건**)
 - **자동 무결성 검증**: `python3 scripts/generate_tech_stack_docs.py --check` (로컬 코드 파일 실존 · 움직이는 브랜치 금지 · 매니페스트 역방향 커버리지 · GitHub 앵커 및 마크다운 1:1 일치 검증)

@@ -1,14 +1,14 @@
 ---
-title: media-orchestrator 기술 스택 추적 — 05. 지속적 통합(CI) · 보안 · 품질 · 관측성
+title: pdf-flow-server 기술 스택 추적 — 05. 지속적 통합(CI) · 보안 · 품질 · 관측성
 description: 'GitHub Actions, TFLint, Checkov, Trivy, Infracost, kubeconform, Gitleaks, actionlint/ShellCheck, source-header, docsync, SonarQube, Dependabot, npm audit, Ruff, mypy, vulture, pytest, Hypothesis, coverage.py, mut-audit, k6, OpenTelemetry, Prometheus/Alertmanager, structlog'
 authors: [coralstay]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-24'
 ---
 
-# 05. 지속적 통합(CI) · 보안 · 품질 · 관측성 (`media-orchestrator`)
+# 05. 지속적 통합(CI) · 보안 · 품질 · 관측성 (`pdf-flow-server`)
 
 > 상위 지도: [`docs/tech-stack/README.md`](README.md) · 단일 정본: [`catalog.json`](catalog.json)
 

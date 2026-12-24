@@ -1,14 +1,14 @@
 ---
-title: media-orchestrator 기술 스택 추적 — 02. 데이터베이스 · 객체 스토리지
+title: pdf-flow-server 기술 스택 추적 — 02. 데이터베이스 · 객체 스토리지
 description: 'PostgreSQL 17, SQLAlchemy 2.0, Alembic, psycopg 3, SQLite WAL, MinIO(S3), Google Cloud Storage'
 authors: [coralstay]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-24'
 ---
 
-# 02. 데이터베이스 · 객체 스토리지 (`media-orchestrator`)
+# 02. 데이터베이스 · 객체 스토리지 (`pdf-flow-server`)
 
 > 상위 지도: [`docs/tech-stack/README.md`](README.md) · 단일 정본: [`catalog.json`](catalog.json)
 

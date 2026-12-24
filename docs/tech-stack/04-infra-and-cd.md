@@ -1,14 +1,14 @@
 ---
-title: media-orchestrator 기술 스택 추적 — 04. 인프라 · 지속적 배포(CD) · 공급망
+title: pdf-flow-server 기술 스택 추적 — 04. 인프라 · 지속적 배포(CD) · 공급망
 description: 'Google Cloud Run, Artifact Registry, Secret Manager, Cloud Billing, Terraform 1.16, Docker/Compose, Kubernetes/Kustomize, Caddy, 카나리·A/B 롤아웃, Workload Identity Federation, CycloneDX SBOM, SLSA v1.0'
 authors: [coralstay]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-24'
 ---
 
-# 04. 인프라 · 지속적 배포(CD) · 공급망 (`media-orchestrator`)
+# 04. 인프라 · 지속적 배포(CD) · 공급망 (`pdf-flow-server`)
 
 > 상위 지도: [`docs/tech-stack/README.md`](README.md) · 단일 정본: [`catalog.json`](catalog.json)
 

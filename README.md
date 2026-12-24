@@ -5,7 +5,7 @@ authors: [coralstay]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-08'
-updated_date: '2026-12-19'
+updated_date: '2026-12-24'
 ---
 
 # pdf-flow-server
@@ -13,7 +13,7 @@ updated_date: '2026-12-19'
 - **소개**: PDF 문서를 안전하게 검증·추출·구조화해 포터블 마크다운(`.pmd.md`)과 구조화 `JSON`·청크·품질 보고서로 변환하는 비동기 문서 변환·수집 서버입니다.
 - **실측 · 특징**: 웹·큐·데이터베이스 무의존 순수 코어(`document-core`), 악성 PDF·`TarSlip` 차단, 오프라인 재현 번들(`doc-repro`), `pytest 93/93`, 변이 `86.07%`(`105/122`), 종합 커버리지 `85.38%` *(순수 분기 `72.85%`)*, `Vitest 11/11`, 월 `$10` 비용 가드레일.
 - **웹 · API**: [라이브 웹](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/) · [Swagger UI](https://media-orchestrator-gateway-hh4g3hs3ka-du.a.run.app/docs) · [OpenAPI 3.1 계약 (`contracts/openapi/`)](contracts/openapi/) · [카나리·A/B 배포 전략](docs/DEPLOYMENT_STRATEGY.md)
-- **설계 · 운영 문서**: [상세 운영·검증 가이드 (`GUIDE.md`)](docs/GUIDE.md) · [아키텍처](docs/architecture/ARCHITECTURE_DECISIONS.md) · [데이터베이스 설계](docs/architecture/DATABASE_3NF_DESIGN.md) · [API 설계](docs/architecture/API_STANDARDS_AND_STRIDE.md) · [CI/CD·리뷰 가이드](docs/operations/CICD_AND_CODE_REVIEW_GUIDE.md) · [배포 가이드](docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md) · [장애 런북](docs/operations/INCIDENT_RUNBOOK.md) · [보안 감사](docs/security/OWASP_SECURITY_AUDIT.md) · [기술 스택 추적](docs/tech-stack/README.md) · [전체 문서 (`docs/`)](docs/)
+- **설계 · 운영 문서**: [상세 운영·검증 가이드 (`GUIDE.md`)](docs/GUIDE.md) · [아키텍처](docs/architecture/ARCHITECTURE_DECISIONS.md) · [데이터베이스 설계](docs/architecture/DATABASE_3NF_DESIGN.md) · [API 설계](docs/architecture/API_STANDARDS_AND_STRIDE.md) · [CI/CD·리뷰 가이드](docs/operations/CICD_AND_CODE_REVIEW_GUIDE.md) · [배포 가이드](docs/operations/DEPLOYMENT_AND_ONPREM_GUIDE.md) · [장애 런북](docs/operations/INCIDENT_RUNBOOK.md) · [보안 감사](docs/security/OWASP_SECURITY_AUDIT.md) · [기술 스택 47종 추적 허브](docs/tech-stack/README.md) · [전체 문서 (`docs/`)](docs/)
 - **주간 실측 · 근거**: [표준 실측 리포트 (`VERIFICATION.md`)](docs/docsync/VERIFICATION.md) · [운영 리포트 (`OPS_REPORT.md`)](docs/ops-reports/OPS_REPORT.md) · [주간 리뷰 (`LATEST.md`)](docs/reviews/LATEST.md) · [참고 자료 (`references/MANIFEST.md`)](references/MANIFEST.md)
 
 > **[인프라 식별자 안내]**

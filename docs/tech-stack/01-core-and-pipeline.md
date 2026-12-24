@@ -1,14 +1,14 @@
 ---
-title: media-orchestrator 기술 스택 추적 — 01. Python 코어 · 비동기 파이프라인 · 프로토콜
+title: pdf-flow-server 기술 스택 추적 — 01. Python 코어 · 비동기 파이프라인 · 프로토콜
 description: 'Python 3.14, uv, FastAPI, Uvicorn, Pydantic, PyMuPDF, pypdf, Celery, Kombu/RabbitMQ, Redis, HTTPX, gRPC/Protobuf, OpenFeature, vLLM, psutil, PyYAML, python-multipart'
 authors: [coralstay]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-24'
 ---
 
-# 01. Python 코어 · 비동기 파이프라인 · 프로토콜 (`media-orchestrator`)
+# 01. Python 코어 · 비동기 파이프라인 · 프로토콜 (`pdf-flow-server`)
 
 > 상위 지도: [`docs/tech-stack/README.md`](README.md) · 단일 정본: [`catalog.json`](catalog.json)
 

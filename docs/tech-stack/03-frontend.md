@@ -1,14 +1,14 @@
 ---
-title: media-orchestrator 기술 스택 추적 — 03. 프론트엔드 (Vite · React 19)
+title: pdf-flow-server 기술 스택 추적 — 03. 프론트엔드 (Vite · React 19)
 description: 'Vite, React 19, TypeScript 6, Vitest & Testing Library, Node.js 24'
 authors: [coralstay]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-19'
-updated_date: '2026-12-19'
+updated_date: '2026-12-24'
 ---
 
-# 03. 프론트엔드 (Vite · React 19) (`media-orchestrator`)
+# 03. 프론트엔드 (Vite · React 19) (`pdf-flow-server`)
 
 > 상위 지도: [`docs/tech-stack/README.md`](README.md) · 단일 정본: [`catalog.json`](catalog.json)
 
