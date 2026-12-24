@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "repo": "media-orchestrator",
+  "repo": "pdf-flow-server",
   "license": "AGPL-3.0-only",
   "created_date": "2026-12-19",
-  "updated_date": "2026-12-19",
-  "overview_title": "media-orchestrator 기술 스택 · 공식 문서 · 오픈소스 원리 추적 허브",
-  "overview_description": "media-orchestrator의 Python 코어·비동기 파이프라인·데이터·스토리지·프론트엔드·인프라·지속적 통합(CI)·지속적 배포(CD)·관측성 전 기술 스택과 공식 문서 세부 절·오픈소스 고정 퍼머링크 추적 지도",
+  "updated_date": "2026-12-24",
+  "overview_title": "pdf-flow-server 기술 스택 · 공식 문서 · 오픈소스 원리 추적 허브",
+  "overview_description": "pdf-flow-server의 Python 코어·비동기 파이프라인·데이터·스토리지·프론트엔드·인프라·지속적 통합(CI)·지속적 배포(CD)·관측성 전 기술 스택과 공식 문서 세부 절·오픈소스 고정 퍼머링크 추적 지도",
   "related_docs": [
     {
       "label": "적용 도구 및 명령줄 인터페이스(CLI) 인벤토리",
